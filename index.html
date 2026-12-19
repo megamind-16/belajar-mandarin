@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Mandarin bertahap</title>
+<meta name="claude:search" content="Modul belajar bahasa Mandarin bertahap dari pinyin dan nada sampai HSK 2, dengan peta jalan hingga HSK 7–9. Tiap pelajaran berisi dialog sehari-hari dengan aksara, pinyin dan terjemahan Indonesia, kosakata yang bisa didengarkan, tata bahasa, latihan kuis dan susun kalimat, serta tautan tontonan. Mirip buku teks HSK Standard Course atau aplikasi seperti HelloChinese, bernuansa merah dan putih.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c0272d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mandarin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d0d);--ink:light-dark(#1d1515,#f6eeee);--mute:light-dark(#6b5a5a,#bba9a9);--red:#c0272d;--redk:light-dark(#c0272d,#ff6b6f);--tint:light-dark(#fbeaea,#2a1415);--line:light-dark(#ecdede,#3a2526);--gold:#f2b705;--card:light-dark(#ffffff,#1f1213)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.hz{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:600}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+header .big{position:absolute;right:-2vw;top:-30px;font-size:clamp(140px,22vw,260px);line-height:1;color:#fff;opacity:.12;pointer-events:none}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;max-width:60ch;opacity:.92}
+#stat{margin-top:12px;font-weight:600}
+#store{font-size:13px;opacity:.85}
+.map{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:6px;scroll-snap-type:x mandatory}
+.map button{flex:1 0 108px;scroll-snap-align:start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:10px;text-align:left;color:#fff;min-height:44px;display:flex;flex-direction:column;gap:2px}
+.map button[aria-current=true]{background:#fff;color:var(--red)}
+.map b{font-size:17px}.map small{font-size:13px;opacity:.9}
+.bar{height:56px;display:flex;align-items:flex-end;margin-bottom:6px}
+.bar i{display:block;width:100%;background:var(--gold);border-radius:3px 3px 0 0}
+.map button[aria-current=true] .bar i{background:var(--red)}
+.meter{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:6px}
+.meter i{display:block;height:100%;background:#fff;border-radius:3px}
+.map button[aria-current=true] .meter{background:var(--tint)}.map button[aria-current=true] .meter i{background:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#list{display:flex;overflow-x:auto;gap:8px;position:static}#list h2{flex:none;align-self:center;white-space:nowrap;margin:0 4px 0 0}#list button{flex:0 0 210px}}
+#list{position:sticky;top:12px}
+#list h2{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:600}
+#list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px;margin-bottom:4px;min-height:44px}
+#list button:hover{background:var(--tint)}
+#list button[aria-current=true]{background:var(--tint);border-color:var(--redk)}
+#list .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:800}
+#list .ok .n{background:var(--gold);border-color:var(--gold);color:#1d1515}
+#list span span{display:block;font-size:13px;color:var(--mute)}
+.head{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.head .hz{font-size:clamp(40px,6vw,56px);line-height:1}
+.head h2{margin:0;font-size:24px;line-height:1.15}
+.head p{margin:4px 0 0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.go{background:var(--red);border-color:var(--red);color:#fff}
+section.part{margin-top:30px}
+section.part>h3{font-size:20px;margin:0 0 12px}
+.dlg{display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;gap:10px;align-items:flex-start;max-width:88%}
+.msg.b{align-self:flex-end;flex-direction:row-reverse;text-align:right}
+.who{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--red);color:#fff;font-size:14px}
+.msg.b .who{background:var(--ink);color:var(--bg)}
+.bub{background:var(--tint);border-radius:14px;padding:10px 14px;border:2px solid transparent;text-align:left}
+.msg.b .bub{background:var(--card);border-color:var(--line)}
+.bub.now{border-color:var(--gold)}
+.bub .hz{font-size:24px;line-height:1.35;display:block;background:none;border:0;padding:0;text-align:inherit}
+.py{color:var(--redk);font-size:15px}
+.tr{color:var(--mute);font-size:15px}
+.hidepy .py,.hidetr .tr{display:none}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.voc button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;min-height:44px}
+.voc button:hover{border-color:var(--redk)}
+.voc .hz{font-size:30px;line-height:1.2;display:block}
+.memo .voc button:not(.open) .py,.memo .voc button:not(.open) .tr{visibility:hidden}
+.gr{border-left:4px solid var(--red);padding:2px 0 2px 16px;margin-bottom:18px}
+.gr h4{margin:0 0 4px;font-size:17px}
+.gr .pat{font-weight:600;margin:0 0 6px}
+.gr ul{list-style:none;padding:0;margin:6px 0}
+.gr li{margin-bottom:6px}
+.gr li .hz{font-size:20px;margin-right:8px}
+.gr .note{color:var(--mute);font-size:15px;margin:4px 0 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.box h4{margin:0 0 10px;font-size:16px}
+.q{font-size:18px;margin-bottom:12px}
+.q .hz{font-size:36px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.opts button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;min-height:48px;font-size:16px}
+.opts button.hz{font-size:24px}
+.opts button.yes{background:var(--gold);border-color:var(--gold);color:#1d1515}
+.opts button.no{border-color:var(--redk);color:var(--redk);text-decoration:line-through}
+.fb{margin-top:10px;font-weight:600;min-height:1.5em}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:10px;margin:8px 0}
+.tiles button{border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:6px 12px;font-size:22px;min-height:44px}
+.tone{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tone button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.tone svg{width:100%;height:70px;display:block}
+.tone .hz{font-size:30px}
+.watch{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.watch a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--card)}
+.watch a:hover{border-color:var(--redk)}
+.watch b{color:var(--redk)}
+.watch span{display:block;font-size:15px;color:var(--mute)}
+.done{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:34px;padding-top:18px;border-top:2px solid var(--ink)}
+.topics{columns:2 220px;padding-left:20px}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;display:none;max-width:90vw}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.bub,.voc button,.opts button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="big hz" aria-hidden="true">学</div>
+    <h1>Belajar Mandarin bertahap</h1>
+    <p>Dari pinyin dan nada, lalu percakapan sehari-hari HSK 1 dan HSK 2, berlanjut sampai HSK 7–9. Ketuk aksara mana pun untuk mendengar pengucapannya.</p>
+    <div id="stat">Memuat progres…</div>
+    <div id="store"></div>
+    <button class="chip" id="install" hidden style="margin-top:10px;color:var(--red);background:#fff;border-color:#fff">Pasang sebagai aplikasi</button>
+    <nav class="map" id="map" aria-label="Tahapan belajar"></nav>
+  </div>
+</header>
+<div class="band"><main class="wrap">
+  <aside id="list" aria-label="Daftar pelajaran"></aside>
+  <article id="view"></article>
+</main></div>
+<footer class="band"><div class="wrap">Target kosakata per level mengikuti HSK 3.0 (kumulatif, angka resmi dapat sedikit berbeda antar sumber). Tontonan dibuka sebagai pencarian YouTube di tab baru. Suara dibacakan mesin, bukan rekaman penutur asli.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const V=(hz,py,id)=>({hz,py,id});
+const D=(s,hz,py,id)=>({s,hz,py,id});
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+
+const STAGES=[
+{id:'pinyin',name:'Pinyin',lv:'Tahap 0',words:0,desc:'Bunyi, nada, dan aksara dasar',lessons:[
+ {id:'pinyin-1',hz:'四声',title:'Empat nada',goal:'Membedakan nada 1–4 dan nada netral. Satu suku kata dengan nada berbeda = arti berbeda.',tones:true,
+  vocab:[V('妈','mā','ibu'),V('麻','má','rami; kebas'),V('马','mǎ','kuda'),V('骂','mà','memarahi'),V('吗','ma','partikel tanya')],
+  grammar:[
+   {t:'Nada 1 — tinggi datar',p:'ā  (seperti menahan nada "laaa" tinggi)',ex:[V('八','bā','delapan')],n:'Jaga suara tetap tinggi dan rata.'},
+   {t:'Nada 2 — naik',p:'á  (seperti bertanya "hah?")',ex:[V('茶','chá','teh')],n:'Mulai sedang, naik ke tinggi.'},
+   {t:'Nada 3 — turun lalu naik',p:'ǎ  (rendah)',ex:[V('我','wǒ','saya')],n:'Dalam bicara cepat, nada 3 sering hanya dibaca rendah tanpa naik.'},
+   {t:'Nada 4 — turun tajam',p:'à  (seperti membentak "tidak!")',ex:[V('四','sì','empat')],n:'Mulai tinggi, jatuh cepat.'},
+   {t:'Nada netral',p:'a  (tanpa tanda, ringan dan pendek)',ex:[V('爸爸','bàba','ayah')],n:'Suku kata kedua dibaca ringan.'}],
+  watch:[['Belajar 4 nada Mandarin','Mandarin tones for beginners','Video penjelasan nada dengan contoh suara.'],['Latihan pinyin lengkap','pinyin chart pronunciation full','Tabel pinyin dibacakan satu per satu.']]},
+ {id:'pinyin-2',hz:'拼音',title:'Bunyi yang sulit',goal:'Mengucapkan zh ch sh r, z c s, j q x, dan ü, serta perubahan nada yang paling umum.',
+  vocab:[V('吃','chī','makan'),V('是','shì','adalah'),V('热','rè','panas'),V('字','zì','aksara'),V('菜','cài','sayur; masakan'),V('四','sì','empat'),V('鸡','jī','ayam'),V('七','qī','tujuh'),V('西','xī','barat'),V('女','nǚ','perempuan'),V('绿','lǜ','hijau')],
+  grammar:[
+   {t:'zh ch sh r — lidah melengkung',p:'Ujung lidah ditarik ke belakang langit-langit.',ex:[V('吃','chī','makan'),V('热','rè','panas')],n:'"r" bukan r bergetar seperti bahasa Indonesia; lebih mirip "zh" lembut.'},
+   {t:'z c s — lidah di belakang gigi',p:'c dibaca "ts", z dibaca "dz".',ex:[V('菜','cài','sayur'),V('字','zì','aksara')],n:'Huruf i setelah z, c, s, zh, ch, sh, r bukan "i" biasa, tapi dengung pendek.'},
+   {t:'j q x — lidah datar di depan',p:'q mirip "c" pada "ciri", x mirip "si" tipis.',ex:[V('七','qī','tujuh'),V('西','xī','barat')]},
+   {t:'ü — bibir bulat sambil berkata "i"',p:'nǚ, lǜ; setelah j q x ditulis u: jù, qù, xué.',ex:[V('女','nǚ','perempuan'),V('去','qù','pergi')]},
+   {t:'Perubahan nada',p:'3+3 → 2+3 · 不 bù → bú sebelum nada 4 · 一 yī → yí/yì',ex:[V('你好','nǐ hǎo → ní hǎo','halo'),V('不是','bú shì','bukan'),V('一个','yí ge','satu (buah)')],n:'Pinyin biasanya tetap menulis nada asli; ucapannya yang berubah.'}],
+  watch:[['Pengucapan zh ch sh r','zh ch sh r pronunciation Mandarin','Perbandingan bunyi yang sering tertukar.'],['Perubahan nada 不 dan 一','tone change 不 一 Mandarin','Aturan sandhi nada dengan contoh.']]},
+ {id:'pinyin-3',hz:'汉字',title:'Aksara dasar',goal:'Mengenal aksara gambar paling dasar dan cara aksara digabung menjadi arti baru.',
+  vocab:[V('人','rén','orang'),V('口','kǒu','mulut'),V('女','nǚ','perempuan'),V('子','zǐ','anak'),V('好','hǎo','baik'),V('木','mù','kayu; pohon'),V('林','lín','hutan'),V('休','xiū','istirahat'),V('日','rì','matahari; hari'),V('月','yuè','bulan'),V('明','míng','terang'),V('水','shuǐ','air'),V('火','huǒ','api')],
+  grammar:[
+   {t:'Urutan goresan',p:'Atas → bawah · kiri → kanan · mendatar sebelum tegak · luar sebelum dalam, tutup terakhir',ex:[V('十','shí','sepuluh'),V('口','kǒu','mulut')],n:'Urutan yang benar membuat tulisan rapi dan memudahkan mengingat.'},
+   {t:'Gabungan aksara',p:'Dua bagian bermakna → arti baru',ex:[V('女 + 子 = 好','hǎo','perempuan + anak = baik'),V('日 + 月 = 明','míng','matahari + bulan = terang'),V('人 + 木 = 休','xiū','orang bersandar di pohon = istirahat'),V('木 + 木 = 林','lín','pohon + pohon = hutan')]},
+   {t:'Radikal',p:'Bagian aksara yang memberi petunjuk arti',ex:[V('氵 → 河','hé','sungai (radikal air)'),V('口 → 吃','chī','makan (radikal mulut)')],n:'Mengenal ±50 radikal umum mempercepat hafalan ribuan aksara.'}],
+  watch:[['Urutan goresan dasar','Chinese stroke order basic rules','Delapan goresan dasar dan aturannya.'],['Aksara gambar (pictograph)','Chinese characters pictographs explained','Asal-usul bentuk aksara.']]}
+]},
+{id:'hsk1',name:'HSK 1',lv:'Dasar',words:300,desc:'Percakapan sehari-hari paling dasar',lessons:[
+ {id:'hsk1-1',hz:'你好',title:'Menyapa dan berkenalan',goal:'Menyapa, menyebut nama, dan menanyakan nama orang lain.',
+  dlg:[D('A','你好！','Nǐ hǎo!','Halo!'),D('B','你好！','Nǐ hǎo!','Halo!'),D('A','你叫什么名字？','Nǐ jiào shénme míngzi?','Siapa namamu?'),D('B','我叫王明。你呢？','Wǒ jiào Wáng Míng. Nǐ ne?','Nama saya Wang Ming. Kamu?'),D('A','我叫布迪。','Wǒ jiào Bùdí.','Nama saya Budi.'),D('B','认识你很高兴！','Rènshi nǐ hěn gāoxìng!','Senang berkenalan denganmu!'),D('A','我也很高兴。再见！','Wǒ yě hěn gāoxìng. Zàijiàn!','Saya juga senang. Sampai jumpa!')],
+  vocab:[V('你','nǐ','kamu'),V('好','hǎo','baik'),V('我','wǒ','saya'),V('叫','jiào','bernama'),V('什么','shénme','apa'),V('名字','míngzi','nama'),V('呢','ne','bagaimana dengan…?'),V('认识','rènshi','kenal'),V('很','hěn','sangat'),V('高兴','gāoxìng','senang'),V('也','yě','juga'),V('再见','zàijiàn','sampai jumpa')],
+  grammar:[
+   {t:'Menyebut nama',p:'我 + 叫 + nama',ex:[V('我叫布迪。','Wǒ jiào Bùdí.','Nama saya Budi.'),V('他叫什么名字？','Tā jiào shénme míngzi?','Siapa namanya?')]},
+   {t:'Bertanya balik dengan 呢',p:'Kata benda / kata ganti + 呢？',ex:[V('你呢？','Nǐ ne?','Kalau kamu?')],n:'Dipakai setelah menjawab, untuk melempar pertanyaan yang sama.'},
+   {t:'很 + kata sifat',p:'Subjek + 很 + kata sifat',ex:[V('我很好。','Wǒ hěn hǎo.','Saya baik.')],n:'Kata sifat tidak memakai 是. 很 di sini sering tidak berarti "sangat", hanya penghubung.'}],
+  order:[[['我','叫','布迪'],'Nama saya Budi.'],[['认识','你','很','高兴'],'Senang berkenalan denganmu.']],
+  watch:[['Growing Up with Chinese — episode 1 (CCTV)','Growing Up with Chinese 成长汉语 第1集','Serial CCTV untuk pemula: tiap episode satu tema percakapan.'],['Dialog perkenalan HSK 1','HSK 1 lesson 1 你好 dialogue','Contoh dialog dengan pinyin dan subtitle.']]},
+ {id:'hsk1-2',hz:'哪国人',title:'Asal negara dan pekerjaan',goal:'Menyebut asal negara dan pekerjaan, serta membuat kalimat tanya ya/tidak.',
+  dlg:[D('A','你是哪国人？','Nǐ shì nǎ guó rén?','Kamu orang mana?'),D('B','我是印度尼西亚人。你呢？','Wǒ shì Yìndùníxīyà rén. Nǐ ne?','Saya orang Indonesia. Kamu?'),D('A','我是中国人。你是老师吗？','Wǒ shì Zhōngguó rén. Nǐ shì lǎoshī ma?','Saya orang Tiongkok. Kamu guru?'),D('B','不是，我是学生。','Bú shì, wǒ shì xuésheng.','Bukan, saya pelajar.'),D('A','我是医生。','Wǒ shì yīshēng.','Saya dokter.')],
+  vocab:[V('是','shì','adalah'),V('哪','nǎ','mana'),V('国','guó','negara'),V('人','rén','orang'),V('中国','Zhōngguó','Tiongkok'),V('印度尼西亚','Yìndùníxīyà','Indonesia'),V('吗','ma','partikel tanya'),V('不','bù','tidak'),V('老师','lǎoshī','guru'),V('学生','xuésheng','pelajar'),V('医生','yīshēng','dokter')],
+  grammar:[
+   {t:'Kalimat 是',p:'A + 是 + B',ex:[V('我是学生。','Wǒ shì xuésheng.','Saya pelajar.')]},
+   {t:'Pertanyaan ya/tidak',p:'Pernyataan + 吗？',ex:[V('你是老师吗？','Nǐ shì lǎoshī ma?','Apakah kamu guru?')],n:'Urutan kata tidak berubah, cukup tambah 吗 di akhir.'},
+   {t:'Menyangkal dengan 不',p:'Subjek + 不 + kata kerja',ex:[V('我不是医生。','Wǒ bú shì yīshēng.','Saya bukan dokter.')],n:'不 dibaca bú sebelum nada 4: 不是 bú shì.'}],
+  order:[[['我','是','印度尼西亚','人'],'Saya orang Indonesia.'],[['你','是','老师','吗'],'Apakah kamu guru?']],
+  watch:[['Growing Up with Chinese — episode awal','Growing Up with Chinese 成长汉语 where are you from','Tema asal negara dan perkenalan.'],['Wawancara jalanan sederhana','Easy Mandarin street interview beginner','Orang Tiongkok berbicara alami, dengan subtitle.']]},
+ {id:'hsk1-3',hz:'我的家',title:'Keluarga',goal:'Menceritakan anggota keluarga dan menanyakan jumlah anggota keluarga.',
+  dlg:[D('A','你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?','Keluargamu ada berapa orang?'),D('B','我家有四口人：爸爸、妈妈、哥哥和我。','Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.','Ada empat orang: ayah, ibu, kakak laki-laki, dan saya.'),D('A','你哥哥做什么工作？','Nǐ gēge zuò shénme gōngzuò?','Kakakmu kerja apa?'),D('B','他是老师。','Tā shì lǎoshī.','Dia guru.'),D('A','你有妹妹吗？','Nǐ yǒu mèimei ma?','Kamu punya adik perempuan?'),D('B','没有。','Méiyǒu.','Tidak punya.')],
+  vocab:[V('家','jiā','rumah; keluarga'),V('有','yǒu','punya; ada'),V('几','jǐ','berapa (kecil)'),V('口','kǒu','satuan anggota keluarga'),V('爸爸','bàba','ayah'),V('妈妈','māma','ibu'),V('哥哥','gēge','kakak laki-laki'),V('妹妹','mèimei','adik perempuan'),V('和','hé','dan'),V('他','tā','dia (laki-laki)'),V('做','zuò','melakukan'),V('工作','gōngzuò','pekerjaan; bekerja'),V('没有','méiyǒu','tidak punya')],
+  grammar:[
+   {t:'Punya / tidak punya',p:'有 · 没有 (bukan 不有)',ex:[V('我有哥哥。','Wǒ yǒu gēge.','Saya punya kakak laki-laki.'),V('我没有妹妹。','Wǒ méiyǒu mèimei.','Saya tidak punya adik perempuan.')]},
+   {t:'Bertanya jumlah dengan 几',p:'几 + kata satuan + benda',ex:[V('你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?','Keluargamu ada berapa orang?')],n:'几 untuk jumlah yang diperkirakan kurang dari 10.'},
+   {t:'和 hanya untuk kata benda',p:'Benda + 和 + benda',ex:[V('爸爸和妈妈','bàba hé māma','ayah dan ibu')],n:'和 tidak dipakai untuk menyambung dua kalimat.'}],
+  order:[[['我','家','有','四','口','人'],'Keluarga saya ada empat orang.'],[['你','有','妹妹','吗'],'Kamu punya adik perempuan?']],
+  watch:[['Kartun keluarga: Peppa Pig versi Mandarin','小猪佩奇 中文版','Kalimat pendek tentang keluarga, cocok untuk telinga pemula.'],['Kosakata keluarga','Chinese family members vocabulary','Sebutan anggota keluarga lengkap.']]},
+ {id:'hsk1-4',hz:'几月几号',title:'Angka dan tanggal',goal:'Menghitung 1–99, menyebut tanggal, hari, dan ulang tahun.',
+  dlg:[D('A','今天几月几号？','Jīntiān jǐ yuè jǐ hào?','Hari ini tanggal berapa?'),D('B','今天十二月十九号。','Jīntiān shí\'èr yuè shíjiǔ hào.','Hari ini 19 Desember.'),D('A','今天星期几？','Jīntiān xīngqī jǐ?','Hari ini hari apa?'),D('B','星期六。','Xīngqīliù.','Sabtu.'),D('A','你的生日是几月几号？','Nǐ de shēngrì shì jǐ yuè jǐ hào?','Ulang tahunmu tanggal berapa?'),D('B','八月十七号。','Bā yuè shíqī hào.','17 Agustus.'),D('A','明天我们去看电影，好吗？','Míngtiān wǒmen qù kàn diànyǐng, hǎo ma?','Besok kita nonton film, mau?'),D('B','好啊！','Hǎo a!','Boleh!')],
+  vocab:[V('一','yī','satu'),V('二','èr','dua'),V('三','sān','tiga'),V('四','sì','empat'),V('五','wǔ','lima'),V('六','liù','enam'),V('七','qī','tujuh'),V('八','bā','delapan'),V('九','jiǔ','sembilan'),V('十','shí','sepuluh'),V('今天','jīntiān','hari ini'),V('明天','míngtiān','besok'),V('月','yuè','bulan'),V('号','hào','tanggal'),V('星期','xīngqī','minggu; hari ke-'),V('生日','shēngrì','ulang tahun'),V('的','de','partikel milik'),V('看','kàn','melihat; menonton'),V('电影','diànyǐng','film')],
+  grammar:[
+   {t:'Angka 11–99',p:'十一 (11) · 二十 (20) · 二十五 (25) · 九十九 (99)',ex:[V('十九','shíjiǔ','19'),V('四十二','sìshí\'èr','42')]},
+   {t:'Urutan tanggal',p:'Tahun → bulan → tanggal → hari (dari besar ke kecil)',ex:[V('二〇二六年十二月十九号，星期六','èr líng èr liù nián shí\'èr yuè shíjiǔ hào, xīngqīliù','Sabtu, 19 Desember 2026')],n:'Hari: 星期一 (Senin) … 星期六 (Sabtu), 星期天 (Minggu).'},
+   {t:'Kepemilikan dengan 的',p:'Pemilik + 的 + benda',ex:[V('我的生日','wǒ de shēngrì','ulang tahun saya')],n:'Untuk keluarga dekat, 的 sering dihilangkan: 我妈妈.'}],
+  order:[[['今天','星期','几'],'Hari ini hari apa?'],[['我','的','生日','八月','十七号'],'Ulang tahun saya 17 Agustus.']],
+  watch:[['Angka 1–100 dalam Mandarin','Chinese numbers 1-100 for beginners','Termasuk gerakan tangan untuk angka.'],['Hari dan tanggal','Chinese days of the week dates beginner','Cara menyebut tanggal dan hari.']]},
+ {id:'hsk1-5',hz:'几点',title:'Jam dan kegiatan harian',goal:'Menanyakan dan menyebut jam, serta menceritakan jadwal harian.',
+  dlg:[D('A','现在几点？','Xiànzài jǐ diǎn?','Sekarang jam berapa?'),D('B','现在八点半。','Xiànzài bā diǎn bàn.','Sekarang jam setengah sembilan.'),D('A','你几点去学校？','Nǐ jǐ diǎn qù xuéxiào?','Kamu jam berapa ke sekolah?'),D('B','我九点去学校。','Wǒ jiǔ diǎn qù xuéxiào.','Saya ke sekolah jam sembilan.'),D('A','你几点回家？','Nǐ jǐ diǎn huí jiā?','Jam berapa kamu pulang?'),D('B','下午五点十分。','Xiàwǔ wǔ diǎn shí fēn.','Jam lima lewat sepuluh sore.')],
+  vocab:[V('现在','xiànzài','sekarang'),V('点','diǎn','jam (pukul)'),V('半','bàn','setengah'),V('分','fēn','menit'),V('去','qù','pergi'),V('学校','xuéxiào','sekolah'),V('回','huí','kembali'),V('上午','shàngwǔ','pagi'),V('中午','zhōngwǔ','siang'),V('下午','xiàwǔ','sore'),V('晚上','wǎnshang','malam')],
+  grammar:[
+   {t:'Menyebut jam',p:'angka + 点 (+ angka + 分 / 半)',ex:[V('八点','bā diǎn','jam 8'),V('八点半','bā diǎn bàn','jam 8.30'),V('八点十分','bā diǎn shí fēn','jam 8.10')]},
+   {t:'Waktu sebelum kata kerja',p:'Subjek + waktu + kata kerja',ex:[V('我九点去学校。','Wǒ jiǔ diǎn qù xuéxiào.','Saya ke sekolah jam 9.')],n:'Salah: 我去学校九点. Keterangan waktu selalu sebelum kata kerja.'}],
+  order:[[['我','九点','去','学校'],'Saya ke sekolah jam sembilan.'],[['现在','八点','半'],'Sekarang jam setengah sembilan.']],
+  watch:[['Menyebut jam','telling time in Chinese beginner','Latihan 点, 分, 半.'],['Rutinitas harian (vlog sederhana)','my daily routine in Chinese slow','Vlog berbahasa Mandarin pelan dengan subtitle.']]},
+ {id:'hsk1-6',hz:'多少钱',title:'Belanja dan menawar',goal:'Menanyakan harga, menawar, dan menyebut jumlah barang.',
+  dlg:[D('A','你好，这个多少钱？','Nǐ hǎo, zhège duōshao qián?','Halo, ini berapa?'),D('B','二十五块。','Èrshíwǔ kuài.','Dua puluh lima yuan.'),D('A','太贵了！便宜一点儿，好吗？','Tài guì le! Piányi yìdiǎnr, hǎo ma?','Mahal sekali! Kurangi sedikit, boleh?'),D('B','二十块，可以吗？','Èrshí kuài, kěyǐ ma?','Dua puluh yuan, bagaimana?'),D('A','好，我买两个。','Hǎo, wǒ mǎi liǎng ge.','Oke, saya beli dua.'),D('B','一共四十块。','Yígòng sìshí kuài.','Totalnya empat puluh yuan.')],
+  vocab:[V('这','zhè','ini'),V('那','nà','itu'),V('个','gè','kata satuan umum'),V('多少','duōshao','berapa'),V('钱','qián','uang'),V('块','kuài','yuan (lisan)'),V('贵','guì','mahal'),V('便宜','piányi','murah'),V('一点儿','yìdiǎnr','sedikit'),V('可以','kěyǐ','boleh'),V('买','mǎi','membeli'),V('两','liǎng','dua (dengan satuan)'),V('一共','yígòng','totalnya')],
+  grammar:[
+   {t:'Ini / itu + kata satuan',p:'这 / 那 + 个 + benda',ex:[V('这个','zhège','yang ini'),V('那个苹果','nàge píngguǒ','apel itu')]},
+   {t:'两 atau 二',p:'Sebelum kata satuan pakai 两',ex:[V('两个','liǎng ge','dua buah'),V('二十','èrshí','dua puluh')],n:'Salah: 二个. 二 dipakai saat berhitung dan dalam angka.'},
+   {t:'Terlalu…',p:'太 + kata sifat + 了',ex:[V('太贵了！','Tài guì le!','Terlalu mahal!')]}],
+  order:[[['这个','多少','钱'],'Ini berapa harganya?'],[['我','买','两','个'],'Saya beli dua.']],
+  watch:[['Menawar di pasar Tiongkok','bargaining in Chinese market','Contoh percakapan menawar sungguhan.'],['Uang dan harga','Chinese money 块 毛 beginner','Cara menyebut harga: 块, 毛, 元.']]},
+ {id:'hsk1-7',hz:'吃饭',title:'Di rumah makan',goal:'Memesan makanan dan minuman serta meminta bon.',
+  dlg:[D('A','你们好！你们想吃什么？','Nǐmen hǎo! Nǐmen xiǎng chī shénme?','Halo! Mau makan apa?'),D('B','我想吃面条。','Wǒ xiǎng chī miàntiáo.','Saya mau makan mi.'),D('A','你们喝什么？','Nǐmen hē shénme?','Minumnya apa?'),D('B','我要一杯茶。','Wǒ yào yì bēi chá.','Saya pesan segelas teh.'),D('B','服务员，买单！','Fúwùyuán, mǎidān!','Mas/Mbak, minta bon!'),D('A','好的，一共六十八块。','Hǎo de, yígòng liùshíbā kuài.','Baik, totalnya 68 yuan.')],
+  vocab:[V('你们','nǐmen','kalian'),V('想','xiǎng','ingin'),V('吃','chī','makan'),V('喝','hē','minum'),V('米饭','mǐfàn','nasi'),V('面条','miàntiáo','mi'),V('茶','chá','teh'),V('水','shuǐ','air'),V('杯','bēi','gelas (satuan)'),V('要','yào','mau; pesan'),V('服务员','fúwùyuán','pelayan'),V('买单','mǎidān','minta bon')],
+  grammar:[
+   {t:'Ingin melakukan sesuatu',p:'想 + kata kerja',ex:[V('我想吃米饭。','Wǒ xiǎng chī mǐfàn.','Saya ingin makan nasi.')]},
+   {t:'Memesan',p:'要 + jumlah + satuan + benda',ex:[V('我要一杯水。','Wǒ yào yì bēi shuǐ.','Saya pesan segelas air.'),V('我要两碗米饭。','Wǒ yào liǎng wǎn mǐfàn.','Saya pesan dua mangkuk nasi.')],n:'Kata satuan menyesuaikan wadah: 杯 gelas, 碗 mangkuk, 瓶 botol.'}],
+  order:[[['我','想','吃','面条'],'Saya mau makan mi.'],[['我','要','一','杯','茶'],'Saya pesan segelas teh.']],
+  watch:[['Memesan di restoran','ordering food in Chinese restaurant dialogue','Dialog lengkap di rumah makan.'],['Dokumenter kuliner (untuk didengar santai)','舌尖上的中国 第一季','"A Bite of China": belum perlu paham semua, nikmati bunyinya.']]},
+ {id:'hsk1-8',hz:'在哪儿',title:'Menanyakan arah',goal:'Menanyakan letak tempat, jauh–dekat, dan berterima kasih.',
+  dlg:[D('A','请问，医院在哪儿？','Qǐngwèn, yīyuàn zài nǎr?','Permisi, rumah sakit di mana?'),D('B','在学校后面。','Zài xuéxiào hòumiàn.','Di belakang sekolah.'),D('A','离这儿远吗？','Lí zhèr yuǎn ma?','Jauh dari sini?'),D('B','不远，很近。走五分钟就到了。','Bù yuǎn, hěn jìn. Zǒu wǔ fēnzhōng jiù dào le.','Tidak jauh, dekat. Jalan lima menit sampai.'),D('A','谢谢！','Xièxie!','Terima kasih!'),D('B','不客气。','Bú kèqi.','Sama-sama.')],
+  vocab:[V('请问','qǐngwèn','permisi, mau tanya'),V('在','zài','berada di'),V('哪儿','nǎr','di mana'),V('医院','yīyuàn','rumah sakit'),V('前面','qiánmiàn','depan'),V('后面','hòumiàn','belakang'),V('这儿','zhèr','sini'),V('远','yuǎn','jauh'),V('近','jìn','dekat'),V('走','zǒu','berjalan'),V('分钟','fēnzhōng','menit (lama)'),V('谢谢','xièxie','terima kasih'),V('不客气','bú kèqi','sama-sama')],
+  grammar:[
+   {t:'Letak benda',p:'Benda + 在 + tempat',ex:[V('医院在学校后面。','Yīyuàn zài xuéxiào hòumiàn.','Rumah sakit di belakang sekolah.')]},
+   {t:'Jarak',p:'A + 离 + B + 远 / 近',ex:[V('学校离这儿很近。','Xuéxiào lí zhèr hěn jìn.','Sekolah dekat dari sini.')]},
+   {t:'点 vs 分钟',p:'五点 = jam lima · 五分钟 = lima menit',ex:[V('走五分钟','zǒu wǔ fēnzhōng','jalan lima menit')]}],
+  order:[[['医院','在','哪儿'],'Rumah sakit di mana?'],[['学校','离','这儿','很','近'],'Sekolah dekat dari sini.']],
+  watch:[['Menanyakan arah','asking for directions in Chinese dialogue','Kosakata arah: 左, 右, 前, 后.'],['Ulangan HSK 1 — mendengarkan','HSK 1 listening practice full','Latihan menyimak setelah 8 pelajaran selesai.']]}
+]},
+{id:'hsk2',name:'HSK 2',lv:'Dasar',words:500,desc:'Cuaca, transportasi, hobi, kesehatan',lessons:[
+ {id:'hsk2-1',hz:'天气',title:'Cuaca dan musim',goal:'Menanyakan dan menceritakan cuaca, suhu, dan musim kesukaan.',
+  dlg:[D('A','今天天气怎么样？','Jīntiān tiānqì zěnmeyàng?','Bagaimana cuaca hari ini?'),D('B','今天很热，三十二度。','Jīntiān hěn rè, sānshí\'èr dù.','Hari ini panas, 32 derajat.'),D('A','明天会下雨吗？','Míngtiān huì xià yǔ ma?','Besok akan hujan?'),D('B','听说明天会下雨。','Tīngshuō míngtiān huì xià yǔ.','Katanya besok akan hujan.'),D('A','北京现在冷吗？','Běijīng xiànzài lěng ma?','Beijing sekarang dingin?'),D('B','很冷，已经下雪了。','Hěn lěng, yǐjīng xià xuě le.','Dingin sekali, sudah turun salju.'),D('A','我最喜欢春天，不冷也不热。','Wǒ zuì xǐhuan chūntiān, bù lěng yě bú rè.','Saya paling suka musim semi, tidak dingin dan tidak panas.')],
+  vocab:[V('天气','tiānqì','cuaca'),V('怎么样','zěnmeyàng','bagaimana'),V('冷','lěng','dingin'),V('度','dù','derajat'),V('下雨','xià yǔ','hujan'),V('下雪','xià xuě','turun salju'),V('会','huì','akan (kemungkinan)'),V('听说','tīngshuō','katanya; dengar-dengar'),V('已经','yǐjīng','sudah'),V('最','zuì','paling'),V('喜欢','xǐhuan','suka'),V('春天','chūntiān','musim semi'),V('夏天','xiàtiān','musim panas'),V('冬天','dōngtiān','musim dingin')],
+  grammar:[
+   {t:'Menanyakan keadaan',p:'… + 怎么样？',ex:[V('今天天气怎么样？','Jīntiān tiānqì zěnmeyàng?','Bagaimana cuaca hari ini?'),V('你的身体怎么样？','Nǐ de shēntǐ zěnmeyàng?','Bagaimana kesehatanmu?')]},
+   {t:'Kemungkinan dengan 会',p:'Subjek + 会 + kata kerja',ex:[V('明天会下雨。','Míngtiān huì xià yǔ.','Besok akan hujan.')],n:'会 di sini berarti "kemungkinan akan terjadi", bukan "bisa".'},
+   {t:'Perubahan keadaan dengan 了',p:'(已经) + kata kerja / sifat + 了',ex:[V('下雪了。','Xià xuě le.','Turun salju (sekarang sudah).'),V('天气冷了。','Tiānqì lěng le.','Cuacanya jadi dingin.')],n:'了 di akhir kalimat menandai situasi baru yang sebelumnya tidak ada.'}],
+  order:[[['今天','天气','怎么样'],'Bagaimana cuaca hari ini?'],[['明天','会','下雨','吗'],'Besok akan hujan?']],
+  watch:[['Kosakata cuaca','weather in Chinese vocabulary 天气','Nama cuaca dan musim dengan gambar.'],['Prakiraan cuaca CCTV','CCTV 天气预报','Siaran asli: dengarkan kata 晴, 雨, 度 saja dulu.']]},
+ {id:'hsk2-2',hz:'交通',title:'Naik bus, kereta, taksi',goal:'Menyebut cara pergi ke suatu tempat dan menanyakan lama perjalanan.',
+  dlg:[D('A','你每天怎么去公司？','Nǐ měitiān zěnme qù gōngsī?','Setiap hari kamu ke kantor naik apa?'),D('B','我坐地铁去。你呢？','Wǒ zuò dìtiě qù. Nǐ ne?','Saya naik kereta bawah tanah. Kamu?'),D('A','我开车去，可是路上车太多了。','Wǒ kāi chē qù, kěshì lùshang chē tài duō le.','Saya menyetir, tapi di jalan mobilnya terlalu banyak.'),D('B','从你家到公司要多长时间？','Cóng nǐ jiā dào gōngsī yào duō cháng shíjiān?','Dari rumahmu ke kantor butuh berapa lama?'),D('A','一个小时。','Yí ge xiǎoshí.','Satu jam.'),D('B','太远了！你也坐地铁吧，只要二十分钟。','Tài yuǎn le! Nǐ yě zuò dìtiě ba, zhǐ yào èrshí fēnzhōng.','Jauh sekali! Naik kereta saja, cuma 20 menit.')],
+  vocab:[V('每天','měitiān','setiap hari'),V('怎么','zěnme','bagaimana (cara)'),V('公司','gōngsī','kantor; perusahaan'),V('坐','zuò','naik (kendaraan); duduk'),V('地铁','dìtiě','kereta bawah tanah'),V('公共汽车','gōnggòng qìchē','bus'),V('出租车','chūzūchē','taksi'),V('开车','kāi chē','menyetir mobil'),V('从…到…','cóng… dào…','dari… sampai…'),V('路','lù','jalan'),V('小时','xiǎoshí','jam (lamanya)'),V('时间','shíjiān','waktu'),V('可是','kěshì','tetapi'),V('吧','ba','partikel saran/ajakan')],
+  grammar:[
+   {t:'Cara pergi',p:'Subjek + 坐 / 开 + kendaraan + 去 + tempat',ex:[V('我坐出租车去机场。','Wǒ zuò chūzūchē qù jīchǎng.','Saya naik taksi ke bandara.')],n:'Cara bepergian disebut sebelum tujuan. Menanyakannya: 你怎么去？'},
+   {t:'Dari… sampai…',p:'从 + A + 到 + B',ex:[V('从我家到学校','cóng wǒ jiā dào xuéxiào','dari rumah saya ke sekolah'),V('从八点到十点','cóng bā diǎn dào shí diǎn','dari jam 8 sampai jam 10')]},
+   {t:'Menyarankan dengan 吧',p:'Kalimat + 吧',ex:[V('你坐地铁吧。','Nǐ zuò dìtiě ba.','Naik kereta saja.')],n:'吧 melunakkan saran atau ajakan, mirip "saja" atau "yuk".'}],
+  order:[[['我','坐','地铁','去','公司'],'Saya naik kereta bawah tanah ke kantor.'],[['从','你家','到','公司','要','多长','时间'],'Dari rumahmu ke kantor butuh berapa lama?']],
+  watch:[['Kosakata transportasi','transportation in Chinese 坐地铁 打车','坐, 开, 打车 dan nama kendaraan.'],['Naik metro di Tiongkok','how to take the subway in China vlog','Vlog perjalanan dengan subtitle.']]},
+ {id:'hsk2-3',hz:'爱好',title:'Hobi dan olahraga',goal:'Bercerita tentang hobi, kemampuan, dan seberapa baik melakukan sesuatu.',
+  dlg:[D('A','你周末喜欢做什么？','Nǐ zhōumò xǐhuan zuò shénme?','Akhir pekan kamu suka melakukan apa?'),D('B','我喜欢踢足球，也喜欢游泳。','Wǒ xǐhuan tī zúqiú, yě xǐhuan yóuyǒng.','Saya suka main sepak bola, juga suka berenang.'),D('A','你游泳游得怎么样？','Nǐ yóuyǒng yóu de zěnmeyàng?','Renangmu bagaimana?'),D('B','游得不错。你会游泳吗？','Yóu de búcuò. Nǐ huì yóuyǒng ma?','Lumayan bagus. Kamu bisa berenang?'),D('A','不会。我喜欢唱歌和看书。','Bú huì. Wǒ xǐhuan chàng gē hé kàn shū.','Tidak bisa. Saya suka menyanyi dan membaca.'),D('B','那我们下次一起去唱歌吧！','Nà wǒmen xià cì yìqǐ qù chàng gē ba!','Kalau begitu lain kali kita karaoke bareng!')],
+  vocab:[V('爱好','àihào','hobi'),V('周末','zhōumò','akhir pekan'),V('运动','yùndòng','olahraga'),V('踢足球','tī zúqiú','main sepak bola'),V('打篮球','dǎ lánqiú','main basket'),V('游泳','yóuyǒng','berenang'),V('跑步','pǎobù','lari'),V('唱歌','chàng gē','bernyanyi'),V('跳舞','tiàowǔ','menari'),V('看书','kàn shū','membaca buku'),V('不错','búcuò','lumayan bagus'),V('一起','yìqǐ','bersama'),V('下次','xià cì','lain kali')],
+  grammar:[
+   {t:'Seberapa baik: 得',p:'Kata kerja + 得 + 很 / 不错 / 不好',ex:[V('他跑得很快。','Tā pǎo de hěn kuài.','Dia larinya cepat.'),V('她唱歌唱得很好。','Tā chàng gē chàng de hěn hǎo.','Dia menyanyinya bagus.')],n:'Kalau ada objek (唱歌), kata kerjanya diulang: 唱歌唱得…'},
+   {t:'Bisa karena belajar: 会',p:'会 + kata kerja · 不会 + kata kerja',ex:[V('我会游泳。','Wǒ huì yóuyǒng.','Saya bisa berenang.'),V('我不会跳舞。','Wǒ bú huì tiàowǔ.','Saya tidak bisa menari.')],n:'Bedakan dengan 会 "akan" di pelajaran cuaca.'},
+   {t:'Bersama',p:'一起 + kata kerja',ex:[V('我们一起去吧！','Wǒmen yìqǐ qù ba!','Ayo kita pergi bersama!')]}],
+  order:[[['我','喜欢','踢','足球'],'Saya suka main sepak bola.'],[['他','跑','得','很','快'],'Dia larinya cepat.']],
+  watch:[['Hobi dalam Mandarin','hobbies in Chinese 爱好 beginner','Kosakata hobi dengan contoh kalimat.'],['Mandarin Corner — hobi','Mandarin Corner hobbies','Wawancara tentang hobi dengan subtitle.']]},
+ {id:'hsk2-4',hz:'看病',title:'Ke dokter',goal:'Menyebut keluhan badan dan memahami saran dokter.',
+  dlg:[D('B','你怎么了？哪儿不舒服？','Nǐ zěnme le? Nǎr bù shūfu?','(Dokter) Kenapa? Bagian mana yang tidak enak?'),D('A','我头疼，还有点儿发烧。','Wǒ tóu téng, hái yǒudiǎnr fāshāo.','Kepala saya sakit, juga agak demam.'),D('B','从什么时候开始的？','Cóng shénme shíhou kāishǐ de?','Mulai kapan?'),D('A','昨天晚上。','Zuótiān wǎnshang.','Kemarin malam.'),D('B','你感冒了。吃点儿药，多喝水，多休息。','Nǐ gǎnmào le. Chī diǎnr yào, duō hē shuǐ, duō xiūxi.','Kamu flu. Minum obat, banyak minum air, banyak istirahat.'),D('A','我明天可以去上班吗？','Wǒ míngtiān kěyǐ qù shàngbān ma?','Besok saya boleh masuk kerja?'),D('B','最好别去，在家休息两天吧。','Zuìhǎo bié qù, zài jiā xiūxi liǎng tiān ba.','Sebaiknya jangan, istirahat di rumah dua hari.')],
+  vocab:[V('舒服','shūfu','nyaman; enak badan'),V('头','tóu','kepala'),V('疼','téng','sakit; nyeri'),V('发烧','fāshāo','demam'),V('感冒','gǎnmào','flu'),V('药','yào','obat'),V('休息','xiūxi','istirahat'),V('身体','shēntǐ','badan; kesehatan'),V('开始','kāishǐ','mulai'),V('昨天','zuótiān','kemarin'),V('上班','shàngbān','masuk kerja'),V('别','bié','jangan'),V('有点儿','yǒudiǎnr','agak'),V('还','hái','juga; masih')],
+  grammar:[
+   {t:'Menanyakan masalah',p:'你怎么了？',ex:[V('你怎么了？','Nǐ zěnme le?','Kamu kenapa?')]},
+   {t:'有点儿 atau 一点儿',p:'有点儿 + sifat (keluhan) · sifat + 一点儿 (perbandingan)',ex:[V('我有点儿累。','Wǒ yǒudiǎnr lèi.','Saya agak capek.'),V('便宜一点儿','piányi yìdiǎnr','sedikit lebih murah')],n:'有点儿 biasanya untuk hal yang tidak menyenangkan.'},
+   {t:'Larangan',p:'别 + kata kerja',ex:[V('别喝咖啡。','Bié hē kāfēi.','Jangan minum kopi.')]}],
+  order:[[['我','有点儿','发烧'],'Saya agak demam.'],[['你','别','去','上班'],'Jangan pergi kerja.']],
+  watch:[['Berobat ke dokter','see a doctor in Chinese dialogue 看病','Dialog di klinik dan apotek.'],['Bagian tubuh','body parts in Chinese','Kosakata 头, 手, 肚子 dan lainnya.']]},
+ {id:'hsk2-5',hz:'打电话',title:'Menelepon dan janji temu',goal:'Menelepon, menanyakan seseorang, meninggalkan pesan, dan menyebut nomor telepon.',
+  dlg:[D('A','喂，你好！请问王老师在吗？','Wéi, nǐ hǎo! Qǐngwèn Wáng lǎoshī zài ma?','Halo! Permisi, Pak Wang ada?'),D('B','他不在，他正在上课呢。','Tā bú zài, tā zhèngzài shàng kè ne.','Tidak ada, beliau sedang mengajar.'),D('A','他什么时候回来？','Tā shénme shíhou huílai?','Kapan beliau kembali?'),D('B','十一点以后。你有什么事吗？','Shíyī diǎn yǐhòu. Nǐ yǒu shénme shì ma?','Setelah jam sebelas. Ada perlu apa?'),D('A','我想跟他见面。请让他给我打电话，好吗？','Wǒ xiǎng gēn tā jiànmiàn. Qǐng ràng tā gěi wǒ dǎ diànhuà, hǎo ma?','Saya ingin bertemu beliau. Tolong minta beliau menelepon saya, ya?'),D('B','好的。你的手机号码是多少？','Hǎo de. Nǐ de shǒujī hàomǎ shì duōshao?','Baik. Nomor HP-mu berapa?'),D('A','一三九 五五五五 〇一二三。','Yāo sān jiǔ wǔ wǔ wǔ wǔ líng yāo èr sān.','139 5555 0123.')],
+  vocab:[V('喂','wéi','halo (telepon)'),V('打电话','dǎ diànhuà','menelepon'),V('手机','shǒujī','ponsel'),V('号码','hàomǎ','nomor'),V('正在','zhèngzài','sedang'),V('上课','shàng kè','masuk kelas; mengajar'),V('回来','huílai','kembali (ke sini)'),V('以后','yǐhòu','setelah'),V('事','shì','urusan'),V('见面','jiànmiàn','bertemu'),V('跟','gēn','dengan'),V('让','ràng','menyuruh; membiarkan'),V('给','gěi','kepada; memberi'),V('等','děng','menunggu')],
+  grammar:[
+   {t:'Sedang berlangsung',p:'正在 + kata kerja + 呢',ex:[V('他正在上课呢。','Tā zhèngzài shàng kè ne.','Dia sedang mengajar.'),V('我正在吃饭呢。','Wǒ zhèngzài chīfàn ne.','Saya sedang makan.')],n:'Bisa disingkat 在…呢 atau cukup …呢.'},
+   {t:'Dengan / kepada',p:'跟 + orang + kata kerja · 给 + orang + 打电话',ex:[V('我跟朋友见面。','Wǒ gēn péngyou jiànmiàn.','Saya bertemu dengan teman.'),V('请给我打电话。','Qǐng gěi wǒ dǎ diànhuà.','Tolong telepon saya.')]},
+   {t:'Angka 1 dalam nomor',p:'Dalam nomor telepon, 一 dibaca yāo',ex:[V('一一〇','yāo yāo líng','110 (nomor polisi di Tiongkok)')],n:'Supaya tidak tertukar dengan 七 qī saat diucapkan cepat.'}],
+  order:[[['他','正在','上课','呢'],'Dia sedang mengajar.'],[['请','给','我','打','电话'],'Tolong telepon saya.']],
+  watch:[['Percakapan telepon','phone call in Chinese dialogue 打电话','Membuka dan menutup telepon dengan sopan.'],['Membaca nomor telepon','Chinese phone numbers yao','Kenapa 1 dibaca yāo.']]},
+ {id:'hsk2-6',hz:'周末',title:'Rencana akhir pekan',goal:'Membicarakan rencana, mengajak, dan menyepakati waktu bertemu.',
+  dlg:[D('A','这个周末你有什么打算？','Zhège zhōumò nǐ yǒu shénme dǎsuàn?','Akhir pekan ini ada rencana apa?'),D('B','星期六我要去朋友家，星期天还没想好。','Xīngqīliù wǒ yào qù péngyou jiā, xīngqītiān hái méi xiǎng hǎo.','Sabtu saya mau ke rumah teman, Minggu belum terpikir.'),D('A','星期天我们一起去爬山，怎么样？','Xīngqītiān wǒmen yìqǐ qù pá shān, zěnmeyàng?','Bagaimana kalau Minggu kita mendaki gunung bersama?'),D('B','好啊！几点出发？','Hǎo a! Jǐ diǎn chūfā?','Boleh! Berangkat jam berapa?'),D('A','早上七点，我在你家门口等你。','Zǎoshang qī diǎn, wǒ zài nǐ jiā ménkǒu děng nǐ.','Jam tujuh pagi, saya tunggu di depan rumahmu.'),D('B','太早了吧？八点吧。','Tài zǎo le ba? Bā diǎn ba.','Terlalu pagi, kan? Jam delapan saja.'),D('A','行，就八点。别迟到啊！','Xíng, jiù bā diǎn. Bié chídào a!','Oke, jam delapan. Jangan terlambat!')],
+  vocab:[V('打算','dǎsuàn','rencana; berencana'),V('朋友','péngyou','teman'),V('要','yào','akan (rencana)'),V('还没','hái méi','belum'),V('爬山','pá shān','mendaki gunung'),V('出发','chūfā','berangkat'),V('早上','zǎoshang','pagi'),V('门口','ménkǒu','depan pintu'),V('早','zǎo','pagi; awal'),V('行','xíng','boleh; oke'),V('就','jiù','(tegas) ya itu'),V('迟到','chídào','terlambat'),V('准备','zhǔnbèi','bersiap')],
+  grammar:[
+   {t:'Rencana dengan 要',p:'Subjek + 要 + kata kerja',ex:[V('星期六我要去朋友家。','Xīngqīliù wǒ yào qù péngyou jiā.','Sabtu saya mau ke rumah teman.')]},
+   {t:'Mengusulkan',p:'Usulan + 怎么样？ / 好吗？',ex:[V('我们去爬山，怎么样？','Wǒmen qù pá shān, zěnmeyàng?','Bagaimana kalau kita mendaki gunung?')]},
+   {t:'Belum',p:'还没 + kata kerja (+ 呢)',ex:[V('我还没想好呢。','Wǒ hái méi xiǎng hǎo ne.','Saya belum memutuskan.')],n:'Untuk "belum", pakai 没, bukan 不.'},
+   {t:'Tempat sebelum kata kerja',p:'Subjek + 在 + tempat + kata kerja',ex:[V('我在门口等你。','Wǒ zài ménkǒu děng nǐ.','Saya menunggumu di depan pintu.')],n:'Salah: 我等你在门口.'}],
+  order:[[['我们','一起','去','爬山','怎么样'],'Bagaimana kalau kita mendaki gunung bersama?'],[['我','在','门口','等','你'],'Saya menunggumu di depan pintu.']],
+  watch:[['Rencana akhir pekan','weekend plans in Chinese 周末','Contoh percakapan mengajak teman.'],['Vlog mendaki gunung','爬山 vlog 中文','Vlog berbahasa Mandarin, dengarkan kosakata alam.']]},
+ {id:'hsk2-7',hz:'比',title:'Membandingkan',goal:'Membandingkan dua benda dengan 比 dan menyampaikan pendapat dengan 觉得.',
+  dlg:[D('A','这件衣服比那件便宜。','Zhè jiàn yīfu bǐ nà jiàn piányi.','Baju ini lebih murah dari yang itu.'),D('B','可是那件比这件漂亮。','Kěshì nà jiàn bǐ zhè jiàn piàoliang.','Tapi yang itu lebih cantik dari yang ini.'),D('A','那件多少钱？','Nà jiàn duōshao qián?','Yang itu berapa?'),D('B','三百块，比这件贵一百块。','Sānbǎi kuài, bǐ zhè jiàn guì yìbǎi kuài.','300 yuan, lebih mahal 100 yuan dari yang ini.'),D('A','你觉得哪件好看？','Nǐ juéde nǎ jiàn hǎokàn?','Menurutmu mana yang bagus?'),D('B','我觉得红色的好看，你穿红色的更漂亮。','Wǒ juéde hóngsè de hǎokàn, nǐ chuān hóngsè de gèng piàoliang.','Menurut saya yang merah bagus, kamu lebih cantik pakai yang merah.'),D('A','好，就买红色的吧！','Hǎo, jiù mǎi hóngsè de ba!','Oke, beli yang merah saja!')],
+  vocab:[V('比','bǐ','dibandingkan'),V('件','jiàn','satuan pakaian'),V('衣服','yīfu','baju'),V('漂亮','piàoliang','cantik'),V('好看','hǎokàn','bagus dilihat'),V('觉得','juéde','merasa; menurut'),V('更','gèng','lebih'),V('红色','hóngsè','merah'),V('白色','báisè','putih'),V('穿','chuān','memakai (baju)'),V('百','bǎi','ratus'),V('大','dà','besar'),V('小','xiǎo','kecil')],
+  grammar:[
+   {t:'Lebih … dari',p:'A + 比 + B + sifat',ex:[V('这件比那件便宜。','Zhè jiàn bǐ nà jiàn piányi.','Yang ini lebih murah dari yang itu.')],n:'Salah: 这件比那件很便宜. Setelah 比 jangan pakai 很; boleh 更 atau 多了.'},
+   {t:'Menyebut selisih',p:'A + 比 + B + sifat + selisih',ex:[V('比这件贵一百块','bǐ zhè jiàn guì yìbǎi kuài','lebih mahal 100 yuan dari yang ini'),V('我比他大两岁。','Wǒ bǐ tā dà liǎng suì.','Saya dua tahun lebih tua dari dia.')]},
+   {t:'Tidak se-…',p:'A + 没有 + B + sifat',ex:[V('这件没有那件漂亮。','Zhè jiàn méiyǒu nà jiàn piàoliang.','Yang ini tidak secantik yang itu.')]},
+   {t:'Pendapat',p:'我觉得 + pendapat',ex:[V('我觉得红色的好看。','Wǒ juéde hóngsè de hǎokàn.','Menurut saya yang merah bagus.')],n:'Sifat + 的 = "yang …": 红色的 = yang merah.'}],
+  order:[[['这件','衣服','比','那件','便宜'],'Baju ini lebih murah dari yang itu.'],[['我','觉得','红色的','好看'],'Menurut saya yang merah bagus.']],
+  watch:[['Kalimat perbandingan 比','Chinese comparison 比 grammar','Pola 比, 没有, dan 更.'],['Belanja baju','buying clothes in Chinese dialogue','Ukuran, warna, dan mencoba baju.']]},
+ {id:'hsk2-8',hz:'去过',title:'Pengalaman',goal:'Menceritakan pengalaman dengan 过, kejadian yang sudah selesai dengan 了, dan alasan dengan 因为…所以.',
+  dlg:[D('A','你去过中国吗？','Nǐ qùguo Zhōngguó ma?','Kamu pernah ke Tiongkok?'),D('B','去过一次。去年我去了北京。','Qùguo yí cì. Qùnián wǒ qùle Běijīng.','Pernah sekali. Tahun lalu saya ke Beijing.'),D('A','你吃过北京烤鸭吗？','Nǐ chīguo Běijīng kǎoyā ma?','Pernah makan bebek panggang Beijing?'),D('B','吃过，非常好吃！你呢？','Chīguo, fēicháng hǎochī! Nǐ ne?','Pernah, enak sekali! Kamu?'),D('A','我还没去过中国，可是我看过很多中国电影。','Wǒ hái méi qùguo Zhōngguó, kěshì wǒ kànguo hěn duō Zhōngguó diànyǐng.','Saya belum pernah ke Tiongkok, tapi sudah banyak menonton film Tiongkok.'),D('B','因为你常看中国电影，所以你的汉语说得这么好！','Yīnwèi nǐ cháng kàn Zhōngguó diànyǐng, suǒyǐ nǐ de Hànyǔ shuō de zhème hǎo!','Karena sering nonton film Tiongkok, bahasa Mandarinmu jadi sebagus ini!')],
+  vocab:[V('过','guo','pernah'),V('次','cì','kali'),V('去年','qùnián','tahun lalu'),V('了','le','(selesai)'),V('非常','fēicháng','sangat'),V('好吃','hǎochī','enak'),V('烤鸭','kǎoyā','bebek panggang'),V('常','cháng','sering'),V('因为','yīnwèi','karena'),V('所以','suǒyǐ','jadi; maka'),V('汉语','Hànyǔ','bahasa Mandarin'),V('说','shuō','berbicara'),V('旅游','lǚyóu','berwisata')],
+  grammar:[
+   {t:'Pernah',p:'Kata kerja + 过 · 没 + kata kerja + 过',ex:[V('我去过北京。','Wǒ qùguo Běijīng.','Saya pernah ke Beijing.'),V('我没吃过烤鸭。','Wǒ méi chīguo kǎoyā.','Saya belum pernah makan bebek panggang.')]},
+   {t:'Sudah selesai',p:'Kata kerja + 了 (+ objek)',ex:[V('去年我去了北京。','Qùnián wǒ qùle Běijīng.','Tahun lalu saya pergi ke Beijing.')],n:'过 = pernah mengalami; 了 = satu kejadian yang sudah selesai.'},
+   {t:'Berapa kali',p:'Kata kerja + 过 + jumlah + 次',ex:[V('我去过两次。','Wǒ qùguo liǎng cì.','Saya sudah pernah pergi dua kali.')]},
+   {t:'Sebab–akibat',p:'因为 …，所以 …',ex:[V('因为下雨，所以我没去。','Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.','Karena hujan, saya tidak pergi.')],n:'Dalam bahasa Mandarin, 因为 dan 所以 boleh dipakai bersamaan.'}],
+  order:[[['你','去过','中国','吗'],'Kamu pernah ke Tiongkok?'],[['我','还','没','去过','中国'],'Saya belum pernah ke Tiongkok.']],
+  watch:[['Partikel 过 dan 了','Chinese grammar 过 vs 了','Perbedaan pernah dan sudah selesai.'],['Ulangan HSK 2 — mendengarkan','HSK 2 listening practice full','Latihan menyimak setelah 8 pelajaran selesai.']]}
+],
+ topics:['Cuaca dan musim','Naik bus, kereta, taksi','Hobi dan olahraga','Ke dokter: menyebut keluhan','Menelepon dan janji temu','Rencana akhir pekan','Membandingkan dengan 比','Pengalaman dengan 过'],
+ watch:[['Growing Up with Chinese (lanjutan)','Growing Up with Chinese 成长汉语','Lanjutkan episode 20 ke atas.'],['Mandarin Corner — level pemula','Mandarin Corner beginner','Video bertingkat dengan subtitle aksara, pinyin, Inggris.'],['Peppa Pig Mandarin','小猪佩奇 中文版 全集','Tonton tanpa subtitle Indonesia.']]},
+{id:'hsk3',name:'HSK 3',lv:'Dasar',words:1000,desc:'Perjalanan, kerja, tempat tinggal',topics:['Liburan dan perjalanan','Kantor dan rapat sederhana','Menyewa tempat tinggal','Kebiasaan sehat','Menceritakan perasaan','Cerita pendek dengan 把 dan 被','Hasil tindakan: 完, 好, 到','Belanja daring'],
+ watch:[['Sitkom keluarga 家有儿女','家有儿女 第一部','Bahasa rumah tangga sehari-hari, tempo santai.'],['Mandarin Corner — intermediate','Mandarin Corner intermediate interview','Wawancara alami dengan subtitle.'],['Easy Mandarin','Easy Mandarin street interview','Wawancara jalanan dengan berbagai topik.']]},
+{id:'hsk4',name:'HSK 4',lv:'Menengah',words:2000,desc:'Opini, budaya, berita ringan',topics:['Menyampaikan pendapat','Budaya dan tradisi','Berita ringan','Pendidikan dan karier','Teknologi sehari-hari','Konjungsi: 虽然…但是, 因为…所以'],
+ watch:[['Drama keluarga 以家人之名','以家人之名','Drama modern dengan dialog sehari-hari.'],['Drama 小欢喜','小欢喜 电视剧','Kehidupan keluarga dan sekolah.'],['Dokumenter 舌尖上的中国','舌尖上的中国','Narasi jelas, kosakata budaya.']]},
+{id:'hsk5',name:'HSK 5',lv:'Menengah',words:3600,desc:'Artikel, diskusi, dunia kerja',topics:['Membaca artikel','Diskusi dan debat ringan','Presentasi kerja','Lingkungan dan masyarakat','Idiom umum (成语) pertama'],
+ watch:[['Drama 欢乐颂','欢乐颂 电视剧','Kehidupan kerja di kota besar.'],['Talk show 圆桌派','圆桌派','Diskusi santai beragam topik.']]},
+{id:'hsk6',name:'HSK 6',lv:'Menengah',words:5400,desc:'Teks argumentatif dan idiom',topics:['Teks argumentatif','Ekonomi dan bisnis','Sejarah dan sastra ringan','Idiom (成语) lanjutan','Menulis ringkasan'],
+ watch:[['Ceramah 一席','一席 演讲','Ceramah inspiratif berbagai bidang.'],['Wawancara 十三邀','十三邀','Wawancara mendalam.']]},
+{id:'hsk79',name:'HSK 7–9',lv:'Mahir',words:11000,desc:'Teks akademik, sastra, penerjemahan',topics:['Teks akademik','Sastra modern','Berita resmi','Penerjemahan dan interpretasi','Bahasa khusus bidang'],
+ watch:[['Berita 新闻联播','新闻联播','Bahasa resmi dan cepat.'],['Ceramah 一席','一席 演讲','Topik akademik dan profesional.']]}
+];
+
+const ALL=STAGES.flatMap(s=>(s.lessons||[]).map(l=>(l.stage=s,l)));
+const TONES=[['妈','mā',1],['麻','má',2],['马','mǎ',3],['骂','mà',4],['八','bā',1],['拔','bá',2],['把','bǎ',3],['爸','bà',4],['汤','tāng',1],['糖','táng',2],['躺','tǎng',3],['烫','tàng',4],['衣','yī',1],['姨','yí',2],['椅','yǐ',3],['意','yì',4]];
+const CONT=['10,10 90,10','10,50 90,10','10,70 50,90 90,30','10,10 90,90'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let ui={lesson:null,stage:'pinyin',py:true,tr:true,memo:false};
+let markFn=null,prog={},db=null,uid=null,tts=null,quiz=null,ord=null,tq=null;
+const LS='mandarin-modul-progress-v1';
+try{prog=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){prog={}}
+
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)}
+
+// ---------- suara ----------
+let zhVoice=null;
+function loadVoices(){try{const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+if(window.speechSynthesis){loadVoices();speechSynthesis.addEventListener?.('voiceschanged',loadVoices)}
+function webSay(text){
+  const ss=window.speechSynthesis;
+  if(!ss){toast('Suara tidak tersedia di browser ini.');return Promise.resolve()}
+  if(!zhVoice)loadVoices();
+  return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;else toast('Suara Mandarin tidak ditemukan. Coba buka di Edge atau Chrome.');u.rate=.85;u.onend=u.onerror=()=>res();ss.cancel();ss.speak(u)});
+}
+async function say(text,voice){
+  if(!tts)return webSay(text);
+  try{await tts.speak(text,{language:'zh-CN',voice})}
+  catch(e){const c=e&&e.code;if(c==='not_granted'){tts=null;return webSay(text)}if(c==='busy'||c==='rate_limited'){toast('Tunggu sebentar, lalu coba lagi.');return}
+    try{await tts.speak(text,{voice})}catch(e2){if(!(e2&&e2.code==='viewer_stopped'))return webSay(text)}}
+}
+async function playDialog(l){
+  const bubs=[...document.querySelectorAll('.bub')];
+  const mark=i=>bubs.forEach((b,k)=>b.classList.toggle('now',k===i));
+  if(tts){
+    markFn=mark;
+    try{await tts.speak(l.dlg.map((d,i)=>({text:d.hz,voice:d.s==='A'?'airy':'rounded',language:'zh-CN',id:String(i)})))}catch(e){}
+    mark(-1);markFn=null;return;
+  }
+  for(let i=0;i<l.dlg.length;i++){mark(i);await webSay(l.dlg[i].hz)}
+  mark(-1);
+}
+
+// ---------- progres ----------
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(prog))}catch(e){}}
+async function saveProg(id){
+  saveLocal();
+  if(db&&uid){try{await db.doc('data/users/'+uid+'/'+id).set(Object.assign({lesson:id},prog[id]))}catch(e){toast('Progres gagal disimpan ke akun; tersimpan di browser ini.')}}
+}
+function storeLine(){ $('store').textContent=db&&uid?'Progres tersimpan di akun Claude Anda.':'Progres tersimpan di browser ini saja.' }
+
+// ---------- render ----------
+function stat(){
+  const n=ALL.filter(l=>prog[l.id]&&prog[l.id].done).length;
+  $('stat').textContent=n+' dari '+ALL.length+' pelajaran tersedia sudah selesai';
+}
+function renderMap(){
+  $('map').innerHTML=STAGES.map(s=>{
+    const ls=s.lessons||[],d=ls.filter(l=>prog[l.id]&&prog[l.id].done).length;
+    const h=s.words?Math.max(4,s.words/11000*100):4;
+    return `<button data-stage="${s.id}" aria-current="${ui.stage===s.id}"><span class="bar"><i style="height:${h}%"></i></span><b>${esc(s.name)}</b><small>${s.words?s.words.toLocaleString('id-ID')+' kata':esc(s.desc)}</small><small>${ls.length?d+'/'+ls.length+' selesai':'segera'}</small>${ls.length?`<span class="meter"><i style="width:${d/ls.length*100}%"></i></span>`:''}</button>`}).join('');
+}
+function renderList(){
+  const s=STAGES.find(x=>x.id===ui.stage);
+  const ls=s.lessons||[];
+  $('list').innerHTML=`<h2>${esc(s.name)} · ${esc(s.lv)}</h2>`+(ls.length?ls.map((l,i)=>`<button data-lesson="${l.id}" class="${prog[l.id]&&prog[l.id].done?'ok':''}" aria-current="${ui.lesson===l.id}"><span class="n">${prog[l.id]&&prog[l.id].done?'✓':i+1}</span><span><span class="hz" style="font-size:17px;color:var(--ink)">${esc(l.hz)}</span><span>${esc(l.title)}</span></span></button>`).join(''):`<p style="color:var(--mute);font-size:15px">Pelajaran tahap ini belum ditulis.</p>`);
+}
+const line=x=>`<button class="hz" data-say="${esc(x.hz)}">${esc(x.hz)}</button><span class="py">${esc(x.py)}</span><br><span class="tr">${esc(x.id)}</span>`;
+function renderWatch(w){return `<ul class="watch">${w.map(([t,q,n])=>`<li><a href="${yt(q)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>Cari: ${esc(q)} · ${esc(n)}</span></a></li>`).join('')}</ul>`}
+
+function renderStage(s){
+  $('view').className='';
+  $('view').innerHTML=`<div class="head"><div><h2>${esc(s.name)} — ${esc(s.desc)}</h2><p>Target kumulatif sekitar ${s.words.toLocaleString('id-ID')} kata. Selesaikan tahap sebelumnya dulu.</p></div></div>
+  <section class="part"><h3>Topik yang akan dipelajari</h3><ul class="topics">${s.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <p class="box">Pelajaran untuk tahap ini akan ditambahkan bertahap. Saat siap, minta Claude: <b>"tambahkan pelajaran ${esc(s.name)} ke modul Mandarin saya"</b>.</p></section>
+  <section class="part"><h3>Tontonan untuk tahap ini</h3>${renderWatch(s.watch)}</section>`;
+}
+
+function renderLesson(l){
+  const v=$('view');
+  v.className=(ui.py?'':'hidepy ')+(ui.tr?'':'hidetr ')+(ui.memo?'memo':'');
+  const idx=ALL.indexOf(l),next=ALL[idx+1],p=prog[l.id]||{};
+  v.innerHTML=`<div class="head"><div class="hz" data-say="${esc(l.hz)}" role="button" tabindex="0">${esc(l.hz)}</div><div><h2>${esc(l.title)}</h2><p>${esc(l.stage.name)} · Pelajaran ${l.stage.lessons.indexOf(l)+1} · ${esc(l.goal)}</p></div></div>
+  <div class="tools">
+   <button class="chip" id="tPy" aria-pressed="${ui.py}">Pinyin</button>
+   <button class="chip" id="tTr" aria-pressed="${ui.tr}">Terjemahan</button>
+   <button class="chip" id="tMemo" aria-pressed="${ui.memo}">Mode hafalan</button>
+   ${l.dlg?'<button class="chip go" id="play">Putar dialog</button>':''}
+  </div>
+  ${l.tones?`<section class="part"><h3>Garis nada · ketuk untuk mendengar</h3><div class="tone">${l.vocab.slice(0,4).map((x,i)=>`<button data-say="${esc(x.hz)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${[10,30,50,70,90].map(y=>`<line x1="0" x2="100" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`).join('')}<polyline points="${CONT[i]}" fill="none" stroke="var(--redk)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="hz">${esc(x.hz)}</span><br><span class="py">${esc(x.py)}</span> <span class="tr">· nada ${i+1}</span></button>`).join('')}</div></section>`:''}
+  ${l.dlg?`<section class="part"><h3>Dialog</h3><div class="dlg">${l.dlg.map(d=>`<div class="msg ${d.s==='A'?'a':'b'}"><span class="who">${d.s}</span><div class="bub">${line(d)}</div></div>`).join('')}</div></section>`:''}
+  <section class="part"><h3>Kosakata (${l.vocab.length})</h3><div class="voc">${l.vocab.map((x,i)=>`<button data-say="${esc(x.hz)}" data-vi="${i}"><span class="hz">${esc(x.hz)}</span><span class="py">${esc(x.py)}</span><br><span class="tr">${esc(x.id)}</span></button>`).join('')}</div></section>
+  <section class="part"><h3>${l.stage.id==='pinyin'?(l.id==='pinyin-3'?'Cara kerja aksara':'Cara mengucapkan'):'Tata bahasa'}</h3>${l.grammar.map(g=>`<div class="gr"><h4>${esc(g.t)}</h4><p class="pat">${esc(g.p)}</p><ul>${g.ex.map(x=>`<li>${line(x)}</li>`).join('')}</ul>${g.n?`<p class="note">${esc(g.n)}</p>`:''}</div>`).join('')}</section>
+  <section class="part"><h3>Latihan</h3>
+   ${l.tones?'<div class="box" id="toneBox"></div>':''}
+   <div class="box" id="quizBox"></div>
+   ${l.order?'<div class="box" id="ordBox"></div>':''}
+  </section>
+  <section class="part"><h3>Tontonan</h3>${renderWatch(l.watch)}</section>
+  <div class="done"><button class="chip ${p.done?'':'go'}" id="doneBtn">${p.done?'Sudah selesai ✓ (batalkan)':'Tandai pelajaran selesai'}</button>${p.best!=null?`<span>Skor kuis terbaik: ${p.best}%</span>`:''}${next?`<button class="chip" data-lesson="${next.id}">Berikutnya: ${esc(next.title)} →</button>`:''}</div>`;
+  if(!quiz||quiz.id!==l.id)quiz=makeQuiz(l);
+  renderQuiz();
+  if(l.order){if(!ord||ord.id!==l.id)ord=makeOrd(l,0);renderOrd()}
+  if(l.tones){if(!tq)tq=makeTone();renderTone()}
+}
+
+// ---------- kuis kosakata ----------
+function makeQuiz(l){
+  const pool=l.vocab,others=ALL.flatMap(x=>x.vocab);
+  const qs=shuf(pool).slice(0,Math.min(6,pool.length)).map((w,i)=>{
+    const type=i%3;
+    const src=shuf(pool.filter(x=>x.hz!==w.hz&&x.id!==w.id));
+    let dis=src.slice(0,3);if(dis.length<3)dis=dis.concat(shuf(others.filter(x=>x.hz!==w.hz&&!dis.includes(x))).slice(0,3-dis.length));
+    return {w,type,opts:shuf([w,...dis])};
+  });
+  return {id:l.id,qs,i:0,score:0,pick:null};
+}
+function renderQuiz(){
+  const b=$('quizBox');if(!b)return;const q=quiz;
+  if(q.i>=q.qs.length){
+    const pct=Math.round(q.score/q.qs.length*100);
+    b.innerHTML=`<h4>Kuis kosakata selesai</h4><p class="q">Skor: <b>${q.score}/${q.qs.length}</b> (${pct}%) ${pct>=80?'— bagus, lanjutkan!':'— ulangi kosakata lalu coba lagi.'}</p><button class="chip go" id="qAgain">Ulangi kuis</button>`;
+    return;
+  }
+  const {w,type,opts}=q.qs[q.i];
+  const prompt=type===0?`Apa arti <span class="hz">${esc(w.hz)}</span>?`:type===1?`Aksara untuk "<b>${esc(w.id)}</b>"?`:`Aksara untuk pinyin <b>${esc(w.py)}</b>?`;
+  b.innerHTML=`<h4>Kuis kosakata · soal ${q.i+1} dari ${q.qs.length}</h4><div class="q">${prompt}</div><div class="opts">${opts.map((o,k)=>{
+    let c='';if(q.pick!=null){if(o.hz===w.hz)c='yes';else if(k===q.pick)c='no'}
+    return `<button data-opt="${k}" class="${type?'hz ':''}${c}" ${q.pick!=null?'disabled':''}>${esc(type?o.hz:o.id)}</button>`}).join('')}</div>
+   <div class="fb">${q.pick!=null?(opts[q.pick].hz===w.hz?'Benar! ':'Belum tepat. ')+`<span class="hz">${esc(w.hz)}</span> ${esc(w.py)} = ${esc(w.id)}`:''}</div>
+   ${q.pick!=null?'<button class="chip go" id="qNext">Lanjut</button>':''}`;
+}
+function quizPick(k){
+  const q=quiz,cur=q.qs[q.i];if(q.pick!=null)return;
+  q.pick=k;if(cur.opts[k].hz===cur.w.hz)q.score++;
+  say(cur.w.hz);renderQuiz();
+}
+function quizNext(){
+  const q=quiz;q.i++;q.pick=null;
+  if(q.i>=q.qs.length){const pct=Math.round(q.score/q.qs.length*100),p=prog[q.id]||{};if(p.best==null||pct>p.best){prog[q.id]=Object.assign({},p,{best:pct,at:Date.now()});saveProg(q.id);route()}}
+  renderQuiz();snap();
+}
+
+// ---------- susun kalimat ----------
+function makeOrd(l,k){const s=l.order[k];return {id:l.id,k,words:s[0],tr:s[1],bag:shuf(s[0]),ans:[],res:null}}
+function renderOrd(){
+  const b=$('ordBox');if(!b)return;const o=ord,l=ALL.find(x=>x.id===o.id);
+  const left=o.bag.map((w,i)=>i).filter(i=>!o.ans.includes(i));
+  b.innerHTML=`<h4>Susun kalimat · ${o.k+1} dari ${l.order.length}</h4><p class="q">${esc(o.tr)}</p>
+  <div class="tiles" aria-label="Jawaban">${o.ans.map((b,i)=>`<button class="hz" data-ans="${i}">${esc(o.bag[b])}</button>`).join('')||'<span style="color:var(--mute);align-self:center">Ketuk kata di bawah sesuai urutan</span>'}</div>
+  <div class="tiles" style="border-style:solid">${left.map(i=>`<button class="hz" data-bag="${i}">${esc(o.bag[i])}</button>`).join('')}</div>
+  <div class="fb">${o.res===true?'Benar! <span class="hz">'+esc(o.words.join(''))+'</span>':o.res===false?'Urutan belum tepat, coba lagi.':''}</div>
+  <div class="tools" style="margin:8px 0 0"><button class="chip go" id="oCheck" ${o.ans.length<o.words.length?'disabled':''}>Periksa</button><button class="chip" id="oReset">Ulang</button>${o.res===true&&o.k+1<l.order.length?'<button class="chip" id="oNext">Kalimat berikutnya</button>':''}</div>`;
+}
+
+// ---------- kuis nada ----------
+function makeTone(){return {qs:shuf(TONES).slice(0,8),i:0,score:0,pick:null}}
+function renderTone(){
+  const b=$('toneBox');if(!b)return;const t=tq;
+  if(t.i>=t.qs.length){b.innerHTML=`<h4>Tebak nada selesai</h4><p class="q">Skor: <b>${t.score}/${t.qs.length}</b></p><button class="chip go" id="tAgain">Ulangi</button>`;return}
+  const [hz,py,n]=t.qs[t.i];
+  b.innerHTML=`<h4>Tebak nada · ${t.i+1} dari ${t.qs.length}</h4><p class="q">Dengarkan, lalu pilih nadanya. <button class="chip go" id="tPlay">Putar suara</button></p>
+  <div class="opts">${['ā  nada 1','á  nada 2','ǎ  nada 3','à  nada 4'].map((x,k)=>{let c='';if(t.pick!=null){if(k+1===n)c='yes';else if(k===t.pick)c='no'}return `<button data-tone="${k}" class="${c}" ${t.pick!=null?'disabled':''}>${x}</button>`}).join('')}</div>
+  <div class="fb">${t.pick!=null?`<span class="hz">${esc(hz)}</span> ${esc(py)} — nada ${n}`:''}</div>${t.pick!=null?'<button class="chip go" id="tNext">Lanjut</button>':''}`;
+}
+
+// ---------- navigasi ----------
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const l=ALL.find(x=>x.id===h),s=STAGES.find(x=>x.id===h);
+  if(l){ui.lesson=l.id;ui.stage=l.stage.id}
+  else if(s){ui.stage=s.id;ui.lesson=s.lessons?s.lessons[0].id:null}
+  else if(!ui.lesson){const f=ALL.find(x=>!(prog[x.id]&&prog[x.id].done))||ALL[0];ui.lesson=f.id;ui.stage=f.stage.id}
+  stat();renderMap();renderList();
+  const cur=ALL.find(x=>x.id===ui.lesson);
+  if(cur&&cur.stage.id===ui.stage)renderLesson(cur);else renderStage(STAGES.find(x=>x.id===ui.stage));
+  snap();
+}
+function go(id){if(location.hash.slice(1)===id)route();else location.hash=id}
+
+function snap(){window.claude?.hot?.snapshot?.(()=>({ui,quiz,ord,tq}))}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-say]');if(!t)return;
+  if(t.id==='install'){if(installEvt){installEvt.prompt();installEvt=null}t.hidden=true;return}
+  if(t.dataset.stage){go(t.dataset.stage);return}
+  if(t.dataset.lesson){go(t.dataset.lesson);window.scrollTo({top:$('list').offsetTop-20});return}
+  const id=t.id;
+  if(id==='tPy'){ui.py=!ui.py;route();return}
+  if(id==='tTr'){ui.tr=!ui.tr;route();return}
+  if(id==='tMemo'){ui.memo=!ui.memo;route();return}
+  if(id==='play'){playDialog(ALL.find(x=>x.id===ui.lesson));return}
+  if(id==='doneBtn'){const p=prog[ui.lesson]||{};prog[ui.lesson]=Object.assign({},p,{done:!p.done,at:Date.now()});saveProg(ui.lesson);if(!p.done)toast('Pelajaran ditandai selesai.');route();return}
+  if(t.dataset.opt!=null){quizPick(+t.dataset.opt);snap();return}
+  if(id==='qNext'){quizNext();return}
+  if(id==='qAgain'){quiz=makeQuiz(ALL.find(x=>x.id===ui.lesson));renderQuiz();snap();return}
+  if(t.dataset.bag!=null){ord.ans.push(+t.dataset.bag);ord.res=null;renderOrd();snap();return}
+  if(t.dataset.ans!=null){ord.ans.splice(+t.dataset.ans,1);ord.res=null;renderOrd();snap();return}
+  if(id==='oCheck'){ord.res=ord.ans.map(b=>ord.bag[b]).join('')===ord.words.join('');if(ord.res)say(ord.words.join(''));renderOrd();snap();return}
+  if(id==='oReset'){ord.ans=[];ord.res=null;renderOrd();return}
+  if(id==='oNext'){ord=makeOrd(ALL.find(x=>x.id===ord.id),ord.k+1);renderOrd();snap();return}
+  if(id==='tPlay'){say(tq.qs[tq.i][0]);return}
+  if(t.dataset.tone!=null){tq.pick=+t.dataset.tone;if(tq.pick+1===tq.qs[tq.i][2])tq.score++;renderTone();snap();return}
+  if(id==='tNext'){tq.i++;tq.pick=null;renderTone();if(tq.i<tq.qs.length)say(tq.qs[tq.i][0]);snap();return}
+  if(id==='tAgain'){tq=makeTone();renderTone();return}
+  if(t.dataset.vi!=null&&ui.memo&&!t.classList.contains('open')){t.classList.add('open')}
+  if(t.dataset.say)say(t.dataset.say);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.say&&e.target.tagName!=='BUTTON')say(e.target.dataset.say)});
+addEventListener('hashchange',route);
+
+// ---------- versi website (GitHub Pages): pasang di HP + offline ----------
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('install').hidden=false});
+addEventListener('appinstalled',()=>{$('install').hidden=true;toast('Aplikasi terpasang.')});
+try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+addEventListener('claude:export',e=>e.detail.setRows('#list',ALL.map(l=>({Tahap:l.stage.name,Pelajaran:l.hz+' — '+l.title,Status:prog[l.id]&&prog[l.id].done?'Selesai':'Belum',Skor:prog[l.id]&&prog[l.id].best!=null?prog[l.id].best+'%':''}))));
+
+function start(d){
+  if(d&&d.ui){ui=Object.assign(ui,d.ui);quiz=d.quiz||null;ord=d.ord||null;tq=d.tq||null}
+  storeLine();route();
+}
+const hot=window.claude?.hot;
+if(hot&&hot.ready)hot.ready(start);else start(hot?.data??{});
+
+// ---------- kemampuan platform ----------
+(async()=>{
+  const use=window.claude?.use;if(!use)return;
+  use('tts').then(t=>{tts=t||null;tts&&tts.onLine&&tts.onLine(({id})=>{if(markFn&&id!=null)markFn(+id)})}).catch(()=>{});
+  try{
+    const [d,u]=await Promise.all([use('db'),use('user')]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    const timer=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000));
+    const s=await Promise.race([d.collection('data/users/'+id).get(),timer]);
+    db=d;uid=id;
+    (s.docs||[]).forEach(x=>{const v=x.data();const k=v&&v.lesson;if(!k)return;const loc=prog[k];if(!loc||(v.at||0)>=(loc.at||0))prog[k]=Object.assign({},v)});
+    saveLocal();storeLine();route();
+  }catch(e){storeLine()}
+})();
+}
+</script>
+</body>
+</html>
